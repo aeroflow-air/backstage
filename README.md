@@ -36,9 +36,15 @@ catalogue is rebuilt from GitHub every start. `app-config.production.yaml`
 switches to Postgres using `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER`,
 `POSTGRES_PASSWORD` and `POSTGRES_DB` (one database, a schema per plugin):
 
+For a local run against Postgres (dev servers on :3000 and :7007 as usual),
+layer `app-config.postgres.yaml`, which holds only that database block:
+
 ```sh
-yarn start --config app-config.yaml --config app-config.production.yaml
+yarn start --config ../../app-config.yaml --config ../../app-config.postgres.yaml
 ```
+
+The `../../` is because `yarn start` resolves `--config` paths from each
+package directory (`packages/app`, `packages/backend`), not the repo root.
 
 The [aeroflow-local](https://github.com/aeroflow-air/aeroflow-local) Aspire
 AppHost can run this repo against a local Postgres container for you.
