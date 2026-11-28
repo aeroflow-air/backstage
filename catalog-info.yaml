@@ -1,0 +1,16 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: backstage
+  title: AeroFlow Air Developer Portal
+  description: Backstage instance hosting the AeroFlow Air service catalogue.
+  annotations:
+    github.com/project-slug: aeroflow-air/backstage
+  tags:
+    - backstage
+    - developer-portal
+spec:
+  type: website
+  lifecycle: experimental
+  owner: group:platform
+  system: developer-platform
