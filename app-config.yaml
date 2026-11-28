@@ -188,7 +188,21 @@ catalog:
     entityFilename: catalog-info.yaml
     pullRequestBranchName: backstage-integration
   rules:
-    - allow: [Component, System, API, Resource, Location, Domain]
+    # Domain is needed for platform-handbook/catalog/domains.yaml (ADR-0024).
+    # Groups and Users come from the github-org import below: don't hand-write
+    # them. Template is allowed for future scaffolder templates.
+    - allow:
+        [
+          Component,
+          System,
+          API,
+          Resource,
+          Location,
+          Domain,
+          Group,
+          User,
+          Template,
+        ]
   # No static example data: everything comes from the GitHub providers below.
   locations: []
   providers:
