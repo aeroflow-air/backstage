@@ -109,5 +109,21 @@ this repo assumes it.
 yarn backstage-cli versions:bump
 ```
 
-Dependabot covers GitHub Actions and non-Backstage npm packages; it ignores
-`@backstage/*` because those must move together.
+Upgrade one Backstage release at a time, then run `yarn install` and check
+that `yarn tsc`, `yarn test` and `yarn build:backend` pass before opening a
+pull request.
+
+Dependabot covers GitHub Actions and the npm packages that Backstage does not
+pin. In `.github/dependabot.yml` it ignores:
+
+- every version of `@backstage/*`, because those packages must move together;
+- major versions of `react`, `react-dom`, `@types/react`, `@types/react-dom`,
+  `react-router`, `react-router-dom`, `typescript`, `prettier` and
+  `@testing-library/*`, because Backstage pins the versions it supports and a
+  major bump to one of them on its own breaks the app. React 19 fails
+  `yarn test`, and Prettier 3 reformats files so `yarn prettier:check` fails.
+  Major versions of these libraries arrive through `versions:bump` instead;
+  their minor and patch updates are still proposed.
+
+The remaining npm minor and patch updates are grouped into one weekly pull
+request.
