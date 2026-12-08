@@ -2,6 +2,10 @@ version: 2
 updates:
   # Backstage packages move together; `yarn backstage-cli versions:bump` is
   # the supported upgrade path, so Dependabot leaves @backstage/* alone.
+  # The same goes for major versions of the libraries Backstage pins
+  # (React, React Router, TypeScript, Prettier, Testing Library): a major bump
+  # on its own breaks the app, so those majors also come through versions:bump.
+  # Minor and patch updates of those libraries are still proposed.
   - package-ecosystem: npm
     directory: /
     schedule:
@@ -9,6 +13,32 @@ updates:
     open-pull-requests-limit: 5
     ignore:
       - dependency-name: '@backstage/*'
+      - dependency-name: react
+        update-types: [version-update:semver-major]
+      - dependency-name: react-dom
+        update-types: [version-update:semver-major]
+      - dependency-name: '@types/react'
+        update-types: [version-update:semver-major]
+      - dependency-name: '@types/react-dom'
+        update-types: [version-update:semver-major]
+      - dependency-name: react-router
+        update-types: [version-update:semver-major]
+      - dependency-name: react-router-dom
+        update-types: [version-update:semver-major]
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+      - dependency-name: prettier
+        update-types: [version-update:semver-major]
+      - dependency-name: '@testing-library/*'
+        update-types: [version-update:semver-major]
+    groups:
+      # Everything else that is a minor or patch goes into one weekly PR.
+      npm-minor-and-patch:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
 
   - package-ecosystem: github-actions
     directory: /
