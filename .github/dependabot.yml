@@ -1,0 +1,16 @@
+version: 2
+updates:
+  # Backstage packages move together; `yarn backstage-cli versions:bump` is
+  # the supported upgrade path, so Dependabot leaves @backstage/* alone.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: '@backstage/*'
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

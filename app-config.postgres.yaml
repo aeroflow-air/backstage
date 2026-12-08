@@ -1,0 +1,15 @@
+# Postgres for local runs, layered on top of app-config.yaml:
+#   yarn start --config ../../app-config.yaml --config ../../app-config.postgres.yaml
+# The aeroflow-local Aspire AppHost runs it this way against a Postgres
+# container. Same variables as app-config.production.yaml; keep the two in step.
+backend:
+  database:
+    client: pg
+    # One database (POSTGRES_DB) with a schema per plugin.
+    pluginDivisionMode: schema
+    connection:
+      host: ${POSTGRES_HOST}
+      port: ${POSTGRES_PORT}
+      user: ${POSTGRES_USER}
+      password: ${POSTGRES_PASSWORD}
+      database: ${POSTGRES_DB}
